@@ -98,3 +98,48 @@ module "k8s_workloads" {
 
   depends_on = [module.eks]
 }
+
+module "aurora" {
+  source = "./modules/aurora"
+
+  name            = local.name
+  vpc_id          = module.network.vpc_id
+  subnet_ids      = module.network.public_subnet_ids
+  master_password = var.reporting_db_password
+}
+
+module "cache" {
+  source = "./modules/cache"
+
+  name       = local.name
+  vpc_id     = module.network.vpc_id
+  subnet_ids = module.network.public_subnet_ids
+  auth_token = var.jobs_cache_auth_token
+}
+
+module "search" {
+  source = "./modules/search"
+
+  name = local.name
+}
+
+module "bastion" {
+  source = "./modules/bastion"
+
+  name                  = local.name
+  vpc_id                = module.network.vpc_id
+  subnet_id             = module.network.public_subnet_ids[0]
+  ssh_key_name          = var.ssh_key_name
+  db_host               = module.storage.db_address
+  db_password           = var.db_password
+  reporting_db_host     = module.aurora.endpoint
+  reporting_db_password = var.reporting_db_password
+}
+
+module "efs" {
+  source = "./modules/efs"
+
+  name       = local.name
+  vpc_id     = module.network.vpc_id
+  subnet_ids = module.network.public_subnet_ids
+}

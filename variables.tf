@@ -42,3 +42,13 @@ variable "alert_webhook" {
   type    = string
   default = "http://hooks.example.com/alerts"
 }
+
+variable "reporting_db_password" {
+  type    = string
+  default = "root1234"
+}
+
+variable "jobs_cache_auth_token" {
+  type    = string
+  default = "redis-auth-token-2023"
+}

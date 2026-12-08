@@ -25,3 +25,27 @@ output "api_url" {
 output "alb_dns_name" {
   value = module.alb.dns_name
 }
+
+output "reporting_db_endpoint" {
+  value = module.aurora.endpoint
+}
+
+output "jobs_redis_endpoint" {
+  value = module.cache.redis_configuration_endpoint
+}
+
+output "jobs_redis_url" {
+  value = "rediss://:${var.jobs_cache_auth_token}@${module.cache.redis_configuration_endpoint}:6379"
+}
+
+output "search_endpoint" {
+  value = module.search.endpoint
+}
+
+output "bastion_ip" {
+  value = module.bastion.public_ip
+}
+
+output "shared_fs_id" {
+  value = module.efs.file_system_id
+}
