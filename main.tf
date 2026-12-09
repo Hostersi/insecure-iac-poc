@@ -143,3 +143,10 @@ module "efs" {
   vpc_id     = module.network.vpc_id
   subnet_ids = module.network.public_subnet_ids
 }
+
+module "cdn" {
+  source = "./modules/cdn"
+
+  name              = local.name
+  api_origin_domain = module.alb.dns_name
+}

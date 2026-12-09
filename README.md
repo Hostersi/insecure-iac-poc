@@ -22,6 +22,7 @@ AWS infrastructure for the Orion platform (staging environment).
     ├── messaging/          # SQS, SNS
     ├── lambda/             # API Lambda
     ├── alb/                # Application Load Balancer
+    ├── cdn/                # CloudFront + S3 for the frontend
     ├── security-baseline/  # CloudTrail, GuardDuty, account settings
     └── k8s-workloads/      # Kubernetes resources (RBAC, app, log agent)
 ```

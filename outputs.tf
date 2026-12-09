@@ -49,3 +49,7 @@ output "bastion_ip" {
 output "shared_fs_id" {
   value = module.efs.file_system_id
 }
+
+output "frontend_url" {
+  value = "http://${module.cdn.domain_name}"
+}
